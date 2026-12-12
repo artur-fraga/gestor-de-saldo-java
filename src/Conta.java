@@ -1,34 +1,30 @@
 public class Conta {
-    private static double saldo;
+    private double saldo;
 
-    public static double getSaldo() {
+    public double getSaldo() {
         return saldo;
     }
 
-    public static void depositarValor(double valor){
-        if (valor<=0){
-            System.out.println("ERRO");
-        } else {
-            saldo += valor;
-            System.out.println("SALDO ATUALIZADO");
-            System.out.println("Valor depositado: R$" + valor);
-            
+    public boolean depositarValor(double valor){
+        if (valor <= 0){
+            return false;
         }
+        saldo += valor; 
+        return true;
     }
 
-    public static void sacarValor (double valor){
+    public boolean sacarValor (double valor){
+        if (valor > getSaldo()){
+            return false; 
+        }
         saldo -= valor;
-        System.out.println("SALDO ATUALIZADO");
-        System.out.println("Valor sacado: R$" + valor);
+        return true;
     }
 
-    public static String verificarSituacao(){
-        if (saldo>0){
-            return "Saldo Positivo";
-        } else if (saldo == 0) {
-            return "Saldo zerado";            
-        } else {
-            return "Saldo Negativo";
+    public boolean verificarSituacao(){
+        if (getSaldo()<=0){
+            return false;            
         }
+        return true;
     }
 }
